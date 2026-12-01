@@ -2,6 +2,7 @@
   "use strict";
 
   const DATA = window.CAMPUS_DATA;
+  const TT_DATA = window.TIMETABLE_DATA;
   if (!DATA) {
     return;
   }
@@ -11,6 +12,9 @@
   const ZOOM_STEP = 1.25;
 
   const state = {
+    viewMode: "timetable",
+    cameFromTimetable: false,
+    activeLessonNote: "",
     buildingId: DATA.defaultBuildingId,
     floor: DATA.defaultFloor,
     selectedId: null,
@@ -33,6 +37,15 @@
   };
 
   const els = {
+    modeTimetableBtn: document.getElementById("mode-timetable-btn"),
+    modeMapBtn: document.getElementById("mode-map-btn"),
+    mapControls: document.getElementById("map-controls"),
+    timetableView: document.getElementById("timetable-view"),
+    timetableGridWrap: document.getElementById("timetable-grid-wrap"),
+    mapWorkspace: document.getElementById("map-workspace"),
+    backToTimetableBtn: document.getElementById("back-to-timetable-btn"),
+    emptyBackTimetableBtn: document.getElementById("empty-back-timetable-btn"),
+
     buildingSelect: document.getElementById("building-select"),
     floorSelect: document.getElementById("floor-select"),
     floorPills: document.getElementById("floor-pills"),
@@ -56,13 +69,17 @@
     mapTransformLayer: document.getElementById("map-transform-layer"),
     mapStage: document.getElementById("map-stage"),
     mapSvgHost: document.getElementById("map-svg-host"),
+    mapSpotlight: document.getElementById("map-spotlight"),
+    mapSpotlightSvg: document.getElementById("map-spotlight-svg"),
     mapOverlay: document.getElementById("map-overlay"),
     mapPin: document.getElementById("map-pin"),
+    mapPinPath: document.getElementById("map-pin-path"),
 
     infoCard: document.getElementById("info-card"),
     infoTypeBadge: document.getElementById("info-type-badge"),
     infoTitle: document.getElementById("info-title"),
     infoWing: document.getElementById("info-wing"),
+    infoScheduleChip: document.getElementById("info-schedule-chip"),
     infoDescription: document.getElementById("info-description"),
     infoFocusBtn: document.getElementById("info-focus-btn"),
     infoCloseBtn: document.getElementById("info-close-btn"),
@@ -107,6 +124,234 @@
 
   function getDefaultPlan() {
     return getPlan(DATA.defaultBuildingId, DATA.defaultFloor);
+  }
+
+  function findItemPlan(roomCode) {
+    if (!roomCode) {
+      return null;
+    }
+    const keys = Object.keys(DATA.plans);
+    for (let i = 0; i < keys.length; i += 1) {
+      const planKey = keys[i];
+      const plan = DATA.plans[planKey];
+      if (plan && plan.items) {
+        const match = plan.items.find(function (item) {
+          return item.code === roomCode || item.id === roomCode;
+        });
+        if (match) {
+          return { planKey: planKey, plan: plan, item: match };
+        }
+      }
+    }
+    return null;
+  }
+
+  // ------------------------------------------------------------------------
+  // Переключение разделов (Расписание / Карта)
+  // ------------------------------------------------------------------------
+  function setViewMode(mode, options) {
+    const opts = options || {};
+    state.viewMode = mode === "map" ? "map" : "timetable";
+
+    const isMap = state.viewMode === "map";
+    els.modeTimetableBtn.classList.toggle("is-active", !isMap);
+    els.modeTimetableBtn.setAttribute("aria-selected", !isMap ? "true" : "false");
+    els.modeMapBtn.classList.toggle("is-active", isMap);
+    els.modeMapBtn.setAttribute("aria-selected", isMap ? "true" : "false");
+
+    els.timetableView.hidden = isMap;
+    els.mapWorkspace.hidden = !isMap;
+    els.mapControls.hidden = !isMap;
+    els.catalogToggleBtn.hidden = !isMap;
+
+    if (!isMap) {
+      setCatalogOpen(false);
+      state.cameFromTimetable = false;
+      state.activeLessonNote = "";
+      els.backToTimetableBtn.hidden = true;
+    } else {
+      els.backToTimetableBtn.hidden = !state.cameFromTimetable;
+      updateViewAvailability({ preserveSelection: opts.preserveSelection });
+    }
+
+    if (!opts.skipHash) {
+      updateHash();
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // Отрисовка расписания ЭБТ-112
+  // ------------------------------------------------------------------------
+  function renderTimetable() {
+    if (!TT_DATA || !els.timetableGridWrap) {
+      return;
+    }
+
+    const table = document.createElement("table");
+    table.className = "tt-table";
+
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+
+    const corner = document.createElement("th");
+    corner.className = "tt-corner";
+    headRow.appendChild(corner);
+
+    TT_DATA.days.forEach(function (day) {
+      const th = document.createElement("th");
+      th.className = "tt-day-head";
+
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "tt-day-name";
+      nameSpan.textContent = day.name;
+
+      const dateSpan = document.createElement("span");
+      dateSpan.className = "tt-day-date";
+      dateSpan.textContent = day.date;
+
+      th.appendChild(nameSpan);
+      th.appendChild(dateSpan);
+      headRow.appendChild(th);
+    });
+
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+
+    TT_DATA.pairs.forEach(function (pair) {
+      const tr = document.createElement("tr");
+
+      const timeTd = document.createElement("td");
+      timeTd.className = "tt-time-cell";
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "tt-pair-num";
+      numSpan.textContent = pair.num + " пара";
+
+      const timeSpan = document.createElement("span");
+      timeSpan.className = "tt-pair-time";
+      timeSpan.textContent = pair.timeStart + " – " + pair.timeEnd;
+
+      timeTd.appendChild(numSpan);
+      timeTd.appendChild(timeSpan);
+      tr.appendChild(timeTd);
+
+      TT_DATA.days.forEach(function (day) {
+        const td = document.createElement("td");
+        td.className = "tt-cell";
+
+        const lessons = (pair.cells && pair.cells[day.key]) || [];
+        if (lessons.length > 0) {
+          const stack = document.createElement("div");
+          stack.className = "tt-lesson-stack";
+
+          lessons.forEach(function (lesson) {
+            const card = document.createElement("article");
+            card.className = "tt-lesson-card";
+
+            const kind = document.createElement("span");
+            kind.className = "tt-lesson-kind tt-lesson-kind--" + lesson.kindType;
+            kind.textContent = lesson.kind;
+
+            const subj = document.createElement("h3");
+            subj.className = "tt-lesson-subject";
+            subj.textContent = lesson.subject;
+
+            const teacher = document.createElement("p");
+            teacher.className = "tt-lesson-teacher";
+            teacher.textContent = lesson.teacher;
+
+            card.appendChild(kind);
+            card.appendChild(subj);
+            card.appendChild(teacher);
+
+            if (lesson.roomCode) {
+              const found = findItemPlan(lesson.roomCode);
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "tt-room-btn" + (found ? "" : " is-soon");
+              btn.dataset.roomCode = lesson.roomCode;
+
+              const left = document.createElement("span");
+              left.className = "tt-room-left";
+              const pinIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+              pinIcon.setAttribute("viewBox", "0 0 16 16");
+              pinIcon.setAttribute("width", "13");
+              pinIcon.setAttribute("height", "13");
+              pinIcon.setAttribute("fill", "none");
+              pinIcon.setAttribute("aria-hidden", "true");
+              const pinPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+              pinPath.setAttribute("d", "M8 1.5C5.24 1.5 3 3.68 3 6.38C3 9.95 7.45 13.92 7.81 14.23C7.92 14.32 8.08 14.32 8.19 14.23C8.55 13.92 13 9.95 13 6.38C13 3.68 10.76 1.5 8 1.5ZM8 8.2C6.95 8.2 6.1 7.35 6.1 6.3C6.1 5.25 6.95 4.4 8 4.4C9.05 4.4 9.9 5.25 9.9 6.3C9.9 7.35 9.05 8.2 8 8.2Z");
+              pinPath.setAttribute("fill", "currentColor");
+              pinIcon.appendChild(pinPath);
+              left.appendChild(pinIcon);
+              left.appendChild(document.createTextNode(lesson.roomLabel));
+
+              const tag = document.createElement("span");
+              tag.className = "tt-room-tag";
+              tag.textContent = found ? found.plan.floor + " эт. →" : "скоро";
+
+              btn.appendChild(left);
+              btn.appendChild(tag);
+
+              btn.addEventListener("click", function () {
+                openRoomFromTimetable(lesson, pair, day);
+              });
+
+              card.appendChild(btn);
+            } else {
+              const staticRoom = document.createElement("div");
+              staticRoom.className = "tt-room-static";
+              staticRoom.textContent = lesson.roomLabel;
+              card.appendChild(staticRoom);
+            }
+
+            if (lesson.groups) {
+              const groups = document.createElement("div");
+              groups.className = "tt-groups";
+              groups.textContent = lesson.groups;
+              card.appendChild(groups);
+            }
+
+            stack.appendChild(card);
+          });
+
+          td.appendChild(stack);
+        }
+
+        tr.appendChild(td);
+      });
+
+      tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+    els.timetableGridWrap.textContent = "";
+    els.timetableGridWrap.appendChild(table);
+  }
+
+  function openRoomFromTimetable(lesson, pair, day) {
+    state.cameFromTimetable = true;
+    state.activeLessonNote =
+      lesson.subject + " · " + day.name + ", " + pair.num + " пара (" + pair.timeStart + ")";
+
+    const found = findItemPlan(lesson.roomCode);
+    if (found) {
+      selectItem(found.item.id, { planKey: found.planKey, focus: true, fromTimetable: true });
+      return;
+    }
+
+    // Если план этого корпуса/этажа в разработке — аккуратно переключаемся на заглушку
+    const code = String(lesson.roomCode || "");
+    const bNum = code.length >= 2 ? Number(code[0]) : 3;
+    const fNum = code.length >= 2 ? Number(code[1]) : 5;
+    state.buildingId = "k" + (bNum >= 1 && bNum <= 3 ? bNum : 3);
+    state.floor = fNum >= 1 && fNum <= 5 ? fNum : 5;
+    state.selectedId = null;
+    populateBuildingSelect();
+    populateFloorSelect();
+    setViewMode("map", { skipHash: false });
   }
 
   // ------------------------------------------------------------------------
@@ -155,6 +400,7 @@
           return;
         }
         state.floor = fl;
+        state.activeLessonNote = "";
         populateFloorSelect();
         updateViewAvailability();
         updateHash();
@@ -194,9 +440,80 @@
     syncMapFilterHighlight();
   }
 
+  const GROUP_COLORS = {
+    room: "#2563EB",
+    stairs: "#16A34A",
+    wc: "#0D9488",
+    elevator: "#7C3AED"
+  };
+
+  function renderSpotlightMask() {
+    if (!els.mapSpotlight || !els.mapSpotlightSvg) {
+      return;
+    }
+    const plan = getActivePlan();
+    if (!plan) {
+      els.mapSpotlight.hidden = true;
+      return;
+    }
+
+    const filter = state.catalogFilter;
+    const activeItems = [];
+    plan.items.forEach(function (item) {
+      const matchesFilter = filter !== "all" && item.type === filter;
+      const isSelected = item.id === state.selectedId;
+      if (matchesFilter || isSelected) {
+        activeItems.push(item);
+      }
+    });
+
+    if (activeItems.length === 0) {
+      els.mapSpotlight.hidden = true;
+      els.mapSpotlightSvg.textContent = "";
+      return;
+    }
+
+    const svgNs = "http://www.w3.org/2000/svg";
+    const w = plan.imageWidth || 1200;
+    const h = plan.imageHeight || 850;
+    els.mapSpotlightSvg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    els.mapSpotlightSvg.setAttribute("preserveAspectRatio", "none");
+    els.mapSpotlightSvg.textContent = "";
+
+    // Внешний прямоугольник по часовой стрелке + вырезы против часовой стрелки (nonzero)
+    const parts = ["M 0 0 H " + w + " V " + h + " H 0 Z"];
+    activeItems.forEach(function (item) {
+      const x = (item.x / 100) * w;
+      const y = (item.y / 100) * h;
+      const rw = (item.w / 100) * w;
+      const rh = (item.h / 100) * h;
+      const r = Math.min(8, rw / 4, rh / 4);
+      parts.push(
+        "M " + (x + r).toFixed(2) + " " + y.toFixed(2) +
+        " A " + r.toFixed(2) + " " + r.toFixed(2) + " 0 0 0 " + x.toFixed(2) + " " + (y + r).toFixed(2) +
+        " V " + (y + rh - r).toFixed(2) +
+        " A " + r.toFixed(2) + " " + r.toFixed(2) + " 0 0 0 " + (x + r).toFixed(2) + " " + (y + rh).toFixed(2) +
+        " H " + (x + rw - r).toFixed(2) +
+        " A " + r.toFixed(2) + " " + r.toFixed(2) + " 0 0 0 " + (x + rw).toFixed(2) + " " + (y + rh - r).toFixed(2) +
+        " V " + (y + r).toFixed(2) +
+        " A " + r.toFixed(2) + " " + r.toFixed(2) + " 0 0 0 " + (x + rw - r).toFixed(2) + " " + y.toFixed(2) +
+        " Z"
+      );
+    });
+
+    const veilPath = document.createElementNS(svgNs, "path");
+    veilPath.setAttribute("d", parts.join(" "));
+    veilPath.setAttribute("fill", "#0F172A");
+    veilPath.setAttribute("fill-opacity", "0.24");
+    veilPath.setAttribute("fill-rule", "nonzero");
+    els.mapSpotlightSvg.appendChild(veilPath);
+    els.mapSpotlight.hidden = false;
+  }
+
   function syncMapFilterHighlight() {
     const plan = getActivePlan();
     if (!plan) {
+      renderSpotlightMask();
       return;
     }
     const filter = state.catalogFilter;
@@ -212,9 +529,10 @@
       } else {
         const matches = item.type === filter;
         btn.classList.toggle("is-filtered-match", matches);
-        btn.classList.toggle("is-filtered-dim", !matches && id !== state.selectedId);
+        btn.classList.remove("is-filtered-dim");
       }
     });
+    renderSpotlightMask();
   }
 
   function renderCatalogList() {
@@ -281,6 +599,7 @@
       btn.appendChild(badge);
 
       btn.addEventListener("click", function () {
+        state.activeLessonNote = "";
         selectItem(item.id, { planKey: state.buildingId + "-" + state.floor, focus: true });
         if (window.innerWidth <= 900) {
           setCatalogOpen(false);
@@ -344,6 +663,7 @@
           return;
         }
         event.stopPropagation();
+        state.activeLessonNote = "";
         selectItem(item.id, { focus: false });
       });
 
@@ -369,7 +689,7 @@
 
   function positionInfoCard() {
     const selectedItem = getSelectedItem();
-    if (!selectedItem || els.infoCard.hidden || els.mapViewport.hidden) {
+    if (!selectedItem || els.infoCard.hidden || els.mapViewport.hidden || state.viewMode !== "map") {
       return;
     }
 
@@ -391,8 +711,8 @@
     const pinX = stageRect.left - vpRect.left + (cx / 100) * stageRect.width;
     const pinY = stageRect.top - vpRect.top + (cy / 100) * stageRect.height;
 
-    const cardW = els.infoCard.offsetWidth || 280;
-    const cardH = els.infoCard.offsetHeight || 168;
+    const cardW = els.infoCard.offsetWidth || 288;
+    const cardH = els.infoCard.offsetHeight || 176;
     const halfRoomW = ((selectedItem.w / 100) * stageRect.width) / 2;
     const gap = Math.max(22, Math.min(72, halfRoomW + 14));
 
@@ -428,7 +748,7 @@
     const start = performance.now();
     function step(now) {
       positionInfoCard();
-      if (now - start < 340 && !els.infoCard.hidden) {
+      if (now - start < 840 && !els.infoCard.hidden) {
         state.followRafId = requestAnimationFrame(step);
       } else {
         state.followRafId = 0;
@@ -455,6 +775,7 @@
     if (!selectedItem) {
       els.mapPin.hidden = true;
       els.infoCard.hidden = true;
+      syncMapFilterHighlight();
       return;
     }
 
@@ -462,6 +783,10 @@
     const cy = selectedItem.y + selectedItem.h / 2;
     els.mapPin.style.left = cx + "%";
     els.mapPin.style.top = cy + "%";
+    els.mapPin.dataset.type = selectedItem.type;
+    if (els.mapPinPath) {
+      els.mapPinPath.setAttribute("fill", GROUP_COLORS[selectedItem.type] || "#2563EB");
+    }
     els.mapPin.hidden = false;
 
     const typeLabel = DATA.typeLabels[selectedItem.type] || "Объект";
@@ -469,6 +794,14 @@
     els.infoTypeBadge.textContent = typeLabel;
     els.infoTitle.textContent = selectedItem.title;
     els.infoWing.textContent = selectedItem.wing;
+
+    if (state.activeLessonNote) {
+      els.infoScheduleChip.textContent = "Пара: " + state.activeLessonNote;
+      els.infoScheduleChip.hidden = false;
+    } else {
+      els.infoScheduleChip.hidden = true;
+    }
+
     els.infoDescription.textContent = selectedItem.description;
     els.infoCard.hidden = false;
 
@@ -499,6 +832,13 @@
       return;
     }
 
+    let switchedView = false;
+    if (state.viewMode !== "map") {
+      state.cameFromTimetable = opts.fromTimetable || state.cameFromTimetable;
+      setViewMode("map", { preserveSelection: true, skipHash: true });
+      switchedView = true;
+    }
+
     const switchedLocation =
       state.buildingId !== targetPlan.buildingId || state.floor !== targetPlan.floor;
 
@@ -521,11 +861,14 @@
         return entry.id === itemId;
       });
       if (item) {
-        if (switchedLocation) {
-          requestAnimationFrame(function () {
+        if (switchedLocation || switchedView) {
+          setTimeout(function () {
+            if (state.selectedId !== itemId || state.viewMode !== "map") {
+              return;
+            }
             recomputeBaseSize();
             focusOnItem(item);
-          });
+          }, 110);
         } else {
           focusOnItem(item);
         }
@@ -535,12 +878,14 @@
 
   function clearSelection() {
     state.selectedId = null;
+    state.activeLessonNote = "";
     syncSelectedVisuals();
     syncMapFilterHighlight();
     updateHash();
   }
 
-  function updateViewAvailability() {
+  function updateViewAvailability(options) {
+    const opts = options || {};
     const plan = getActivePlan();
     updateHeaderLocationLabel();
 
@@ -556,7 +901,9 @@
         positionInfoCard();
       });
     } else {
-      clearSelection();
+      if (!opts.preserveSelection) {
+        state.selectedId = null;
+      }
       els.mapViewport.hidden = true;
       els.emptyState.hidden = false;
       renderCatalogList();
@@ -568,11 +915,13 @@
   }
 
   // ------------------------------------------------------------------------
-  // Диплинки (#k3-5/3506)
+  // Диплинки (#timetable / #k3-5/3506)
   // ------------------------------------------------------------------------
   function updateHash() {
-    const base = "#" + state.buildingId + "-" + state.floor;
-    const nextHash = state.selectedId ? base + "/" + encodeURIComponent(state.selectedId) : base;
+    const nextHash =
+      state.viewMode === "timetable"
+        ? "#timetable"
+        : "#" + state.buildingId + "-" + state.floor + (state.selectedId ? "/" + encodeURIComponent(state.selectedId) : "");
     if (window.location.hash !== nextHash && window.history && window.history.replaceState) {
       try {
         window.history.replaceState(null, "", nextHash);
@@ -584,8 +933,9 @@
 
   function applyHashOnInit() {
     const raw = (window.location.hash || "").replace(/^#/, "");
-    if (!raw) {
-      return false;
+    if (!raw || raw === "timetable") {
+      setViewMode("timetable", { skipHash: true });
+      return true;
     }
     const parts = raw.split("/");
     const loc = parts[0];
@@ -598,7 +948,7 @@
     state.floor = Number(match[2]);
     populateBuildingSelect();
     populateFloorSelect();
-    updateViewAvailability();
+    setViewMode("map", { skipHash: true });
     if (itemId) {
       setTimeout(function () {
         selectItem(itemId, { planKey: loc, focus: true });
@@ -744,9 +1094,9 @@
 
     const itemPxW = (item.w / 100) * state.baseWidth;
     const itemPxH = (item.h / 100) * state.baseHeight;
-    const targetCoverageW = (rect.width * 0.32) / Math.max(itemPxW, 24);
-    const targetCoverageH = (rect.height * 0.32) / Math.max(itemPxH, 24);
-    const targetScale = Math.min(3.4, Math.max(1.85, Math.min(targetCoverageW, targetCoverageH)));
+    const targetCoverageW = (rect.width * 0.19) / Math.max(itemPxW, 24);
+    const targetCoverageH = (rect.height * 0.19) / Math.max(itemPxH, 24);
+    const targetScale = Math.min(1.68, Math.max(1.35, Math.min(targetCoverageW, targetCoverageH)));
 
     const centerX = ((item.x + item.w / 2) / 100) * state.baseWidth;
     const centerY = ((item.y + item.h / 2) / 100) * state.baseHeight;
@@ -916,6 +1266,7 @@
     els.searchInput.value = item.code;
     els.searchClearBtn.hidden = false;
     closeSuggestions();
+    state.activeLessonNote = "";
     selectItem(item.id, { planKey: match.planKey, focus: true });
   }
 
@@ -923,6 +1274,23 @@
   // События
   // ------------------------------------------------------------------------
   function bindEvents() {
+    els.modeTimetableBtn.addEventListener("click", function () {
+      setViewMode("timetable");
+    });
+
+    els.modeMapBtn.addEventListener("click", function () {
+      state.cameFromTimetable = false;
+      setViewMode("map");
+    });
+
+    els.backToTimetableBtn.addEventListener("click", function () {
+      setViewMode("timetable");
+    });
+
+    els.emptyBackTimetableBtn.addEventListener("click", function () {
+      setViewMode("timetable");
+    });
+
     els.catalogToggleBtn.addEventListener("click", function () {
       setCatalogOpen(!state.catalogOpen);
     });
@@ -933,6 +1301,7 @@
 
     els.buildingSelect.addEventListener("change", function () {
       state.buildingId = els.buildingSelect.value;
+      state.activeLessonNote = "";
       populateFloorSelect();
       updateViewAvailability();
       updateHash();
@@ -940,6 +1309,7 @@
 
     els.floorSelect.addEventListener("change", function () {
       state.floor = Number(els.floorSelect.value);
+      state.activeLessonNote = "";
       populateFloorSelect();
       updateViewAvailability();
       updateHash();
@@ -948,6 +1318,7 @@
     els.goDefaultBtn.addEventListener("click", function () {
       state.buildingId = DATA.defaultBuildingId;
       state.floor = DATA.defaultFloor;
+      state.activeLessonNote = "";
       els.buildingSelect.value = state.buildingId;
       populateFloorSelect();
       updateViewAvailability();
@@ -1123,7 +1494,7 @@
     );
 
     window.addEventListener("resize", function () {
-      if (!els.mapViewport.hidden) {
+      if (state.viewMode === "map" && !els.mapViewport.hidden) {
         recomputeBaseSize();
         applyTransform({ instant: true });
       }
@@ -1133,9 +1504,10 @@
   function init() {
     populateBuildingSelect();
     populateFloorSelect();
+    renderTimetable();
     bindEvents();
     if (!applyHashOnInit()) {
-      updateViewAvailability();
+      setViewMode("timetable", { skipHash: true });
     }
   }
 

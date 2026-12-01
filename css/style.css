@@ -58,8 +58,12 @@ body {
   white-space: nowrap;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* --------------------------------------------------------------------------
-   Каркас приложения: верхняя шапка + 100% карта снизу
+   Каркас приложения: верхняя шапка + рабочая область
    -------------------------------------------------------------------------- */
 .app-shell {
   display: flex;
@@ -68,7 +72,6 @@ body {
   overflow: hidden;
 }
 
-/* Верхняя панель навигации */
 .topbar {
   min-height: 62px;
   background-color: var(--bg-surface);
@@ -127,7 +130,47 @@ body {
   flex-shrink: 0;
 }
 
-/* Выбор корпуса */
+/* Переключатель разделов Расписание / Карта */
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background-color: var(--bg-surface-muted);
+  flex-shrink: 0;
+}
+
+.mode-btn {
+  height: 30px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+.mode-btn:hover {
+  color: var(--text-primary);
+}
+
+.mode-btn.is-active {
+  background-color: var(--bg-surface);
+  color: var(--accent-blue);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.map-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .select-wrap {
   position: relative;
   display: inline-flex;
@@ -138,7 +181,7 @@ body {
 .control-select {
   appearance: none;
   height: 36px;
-  padding: 0 32px 0 12px;
+  padding: 0 30px 0 11px;
   border-radius: 10px;
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-canvas);
@@ -148,7 +191,6 @@ body {
   font-weight: 600;
   cursor: pointer;
   outline: none;
-  transition: border-color 0.15s ease;
 }
 
 .control-select:hover,
@@ -158,16 +200,15 @@ body {
 
 .select-chevron {
   position: absolute;
-  right: 10px;
+  right: 9px;
   color: var(--text-muted);
   pointer-events: none;
 }
 
-/* Сегментированные пилюли этажей */
 .floor-pills {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   padding: 3px;
   background-color: var(--bg-surface-muted);
   border-radius: 10px;
@@ -177,8 +218,8 @@ body {
 .floor-pill {
   position: relative;
   height: 30px;
-  min-width: 32px;
-  padding: 0 9px;
+  min-width: 30px;
+  padding: 0 8px;
   border: none;
   border-radius: 7px;
   background: transparent;
@@ -191,7 +232,6 @@ body {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  transition: color 0.14s ease, background-color 0.14s ease;
 }
 
 .floor-pill:hover {
@@ -217,7 +257,7 @@ body {
   background-color: #86efac;
 }
 
-/* Поиск в шапке */
+/* Поиск */
 .search-wrapper {
   position: relative;
 }
@@ -231,12 +271,11 @@ body {
 .search-input-box {
   display: flex;
   align-items: center;
-  width: 245px;
+  width: 235px;
   height: 36px;
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-canvas);
   border-radius: 10px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .search-input-box:focus-within {
@@ -282,10 +321,6 @@ body {
   cursor: pointer;
 }
 
-.search-clear-btn[hidden] {
-  display: none;
-}
-
 .search-clear-btn:hover {
   background-color: var(--border-subtle);
   color: var(--text-primary);
@@ -303,14 +338,12 @@ body {
   padding: 0 14px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.14s ease;
 }
 
 .search-submit-btn:hover {
   background-color: var(--accent-blue-hover);
 }
 
-/* Автодополнение поиска */
 .search-suggestions {
   position: absolute;
   top: calc(100% + 8px);
@@ -326,10 +359,6 @@ body {
   max-height: 340px;
   overflow-y: auto;
   z-index: 60;
-}
-
-.search-suggestions[hidden] {
-  display: none;
 }
 
 .suggestion-item {
@@ -387,7 +416,6 @@ body {
   text-align: center;
 }
 
-/* Кнопка открытия списка объектов в шапке */
 .catalog-toggle-btn {
   height: 36px;
   padding: 0 12px;
@@ -403,7 +431,6 @@ body {
   gap: 7px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
 }
 
 .catalog-toggle-btn:hover,
@@ -422,13 +449,278 @@ body {
   color: var(--text-secondary);
 }
 
-.catalog-toggle-btn[aria-expanded="true"] .count-badge {
-  background-color: #dbeafe;
+/* --------------------------------------------------------------------------
+   Раздел Расписания (ЭБТ-112)
+   -------------------------------------------------------------------------- */
+.timetable-view {
+  flex: 1;
+  overflow-y: auto;
+  background-color: var(--bg-app);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+  padding: 24px 22px 36px;
+}
+
+.timetable-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.timetable-hero {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.timetable-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--bg-surface-muted);
+  color: var(--text-secondary);
+}
+
+.meta-pill--blue {
+  background-color: var(--color-room-soft);
   color: var(--accent-blue);
 }
 
+.meta-pill--green {
+  background-color: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.timetable-title {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.timetable-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.timetable-grid-wrap {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow-x: auto;
+}
+
+.tt-table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.tt-table th,
+.tt-table td {
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.tt-table tr:last-child td {
+  border-bottom: none;
+}
+
+.tt-table th:last-child,
+.tt-table td:last-child {
+  border-right: none;
+}
+
+.tt-corner {
+  width: 98px;
+  background-color: var(--bg-surface-muted);
+}
+
+.tt-day-head {
+  padding: 13px 12px;
+  background-color: var(--bg-surface-muted);
+  text-align: left;
+}
+
+.tt-day-name {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tt-day-date {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.tt-time-cell {
+  width: 98px;
+  padding: 12px 10px;
+  background-color: #fafbfd;
+  text-align: center;
+}
+
+.tt-pair-num {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.tt-pair-time {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.tt-cell {
+  padding: 8px;
+}
+
+.tt-lesson-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tt-lesson-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  padding: 10px 11px;
+  background-color: #ffffff;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.tt-lesson-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.tt-lesson-kind {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+}
+
+.tt-lesson-kind--lecture {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+.tt-lesson-kind--practice {
+  background-color: #f0fdf4;
+  color: #15803d;
+}
+
+.tt-lesson-subject {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+  margin: 0 0 5px;
+}
+
+.tt-lesson-teacher {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin: 0 0 7px;
+}
+
+.tt-room-btn {
+  width: 100%;
+  border: 1px solid #bfdbfe;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+}
+
+.tt-room-btn:hover {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.tt-room-btn.is-soon {
+  border-color: var(--border-subtle);
+  background-color: var(--bg-surface-muted);
+  color: var(--text-secondary);
+}
+
+.tt-room-btn.is-soon:hover {
+  border-color: var(--border-strong);
+  background-color: #e2e8f0;
+  color: var(--text-primary);
+}
+
+.tt-room-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tt-room-tag {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.tt-room-static {
+  font-size: 11px;
+  color: var(--text-muted);
+  background-color: var(--bg-surface-muted);
+  padding: 5px 8px;
+  border-radius: 8px;
+}
+
+.tt-groups {
+  margin-top: 6px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
 /* --------------------------------------------------------------------------
-   Рабочая область карты
+   Рабочая область карты (как в v3)
    -------------------------------------------------------------------------- */
 .map-workspace {
   position: relative;
@@ -442,7 +734,6 @@ body {
   flex-direction: column;
 }
 
-/* Плавающие фильтры категорий слева сверху полотна */
 .filters-bar {
   position: absolute;
   top: 14px;
@@ -450,8 +741,31 @@ body {
   z-index: 25;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
   max-width: calc(100% - 40px);
+}
+
+.back-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #bfdbfe;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.back-pill-btn:hover {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
 }
 
 .cat-chip {
@@ -469,7 +783,6 @@ body {
   font-weight: 600;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.14s ease, color 0.14s ease;
 }
 
 .cat-chip:hover {
@@ -500,7 +813,7 @@ body {
 .legend-dot--wc { background-color: var(--color-wc); }
 .legend-dot--elevator { background-color: var(--color-elevator); }
 
-/* Выпадающая шторка каталога справа */
+/* Шторка каталога справа */
 .catalog-drawer {
   position: absolute;
   top: 14px;
@@ -517,10 +830,6 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-}
-
-.catalog-drawer[hidden] {
-  display: none;
 }
 
 .catalog-drawer-header {
@@ -572,7 +881,6 @@ body {
   text-align: left;
   cursor: pointer;
   font-family: inherit;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 
 .catalog-item-btn:hover {
@@ -653,10 +961,6 @@ body {
   user-select: none;
 }
 
-.map-viewport[hidden] {
-  display: none;
-}
-
 .map-viewport.is-dragging {
   cursor: grabbing;
 }
@@ -667,9 +971,9 @@ body {
   left: 0;
   transform-origin: 0 0;
   will-change: transform;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .map-viewport.is-dragging .map-transform-layer,
@@ -701,16 +1005,31 @@ body {
   height: 100%;
 }
 
-/* Интерактивные зоны на карте */
+.map-spotlight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.map-spotlight-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .map-overlay {
   position: absolute;
   inset: 0;
+  z-index: 8;
 }
 
 .map-zone {
   position: absolute;
-  border: 2px solid transparent;
-  border-radius: 6px;
+  border: 2.5px solid transparent;
+  border-radius: 7px;
   background: transparent;
   padding: 0;
   margin: 0;
@@ -718,64 +1037,47 @@ body {
   transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
-.map-zone:focus-visible {
-  outline: 2px solid var(--accent-blue);
-  outline-offset: 2px;
+.map-zone--room:hover { background-color: rgba(37, 99, 235, 0.12); border-color: rgba(37, 99, 235, 0.78); }
+.map-zone--stairs:hover { background-color: rgba(22, 163, 74, 0.12); border-color: rgba(22, 163, 74, 0.78); }
+.map-zone--wc:hover { background-color: rgba(13, 148, 136, 0.12); border-color: rgba(13, 148, 136, 0.78); }
+.map-zone--elevator:hover { background-color: rgba(124, 58, 237, 0.12); border-color: rgba(124, 58, 237, 0.78); }
+
+/* Прожектор: внутри зоны остаётся родной яркий цвет SVG, а рамка — в цвет своей группы */
+.map-zone.is-filtered-match,
+.map-zone.is-selected {
+  opacity: 1;
+  background-color: transparent;
 }
 
-.map-zone--room:hover {
-  background-color: rgba(37, 99, 235, 0.14);
-  border-color: rgba(37, 99, 235, 0.72);
+.map-zone.is-filtered-match.map-zone--room,
+.map-zone.is-selected.map-zone--room {
+  border-color: var(--color-room);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.92), 0 0 0 2px rgba(37, 99, 235, 0.35), 0 8px 20px rgba(15, 23, 42, 0.18);
 }
 
-.map-zone--stairs:hover {
-  background-color: rgba(22, 163, 74, 0.15);
-  border-color: rgba(22, 163, 74, 0.72);
+.map-zone.is-filtered-match.map-zone--stairs,
+.map-zone.is-selected.map-zone--stairs {
+  border-color: var(--color-stairs);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.92), 0 0 0 2px rgba(22, 163, 74, 0.35), 0 8px 20px rgba(15, 23, 42, 0.18);
 }
 
-.map-zone--wc:hover {
-  background-color: rgba(13, 148, 136, 0.15);
-  border-color: rgba(13, 148, 136, 0.72);
+.map-zone.is-filtered-match.map-zone--wc,
+.map-zone.is-selected.map-zone--wc {
+  border-color: var(--color-wc);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.92), 0 0 0 2px rgba(13, 148, 136, 0.35), 0 8px 20px rgba(15, 23, 42, 0.18);
 }
 
-.map-zone--elevator:hover {
-  background-color: rgba(124, 58, 237, 0.15);
-  border-color: rgba(124, 58, 237, 0.72);
-}
-
-/* Подсветка активного фильтра категорий на самой карте */
-.map-zone.is-filtered-match.map-zone--room {
-  background-color: rgba(37, 99, 235, 0.12);
-  border-color: rgba(37, 99, 235, 0.55);
-}
-
-.map-zone.is-filtered-match.map-zone--stairs {
-  background-color: rgba(22, 163, 74, 0.16);
-  border-color: rgba(22, 163, 74, 0.65);
-}
-
-.map-zone.is-filtered-match.map-zone--wc {
-  background-color: rgba(13, 148, 136, 0.16);
-  border-color: rgba(13, 148, 136, 0.65);
-}
-
-.map-zone.is-filtered-match.map-zone--elevator {
-  background-color: rgba(124, 58, 237, 0.18);
-  border-color: rgba(124, 58, 237, 0.65);
-}
-
-.map-zone.is-filtered-dim {
-  opacity: 0.35;
+.map-zone.is-filtered-match.map-zone--elevator,
+.map-zone.is-selected.map-zone--elevator {
+  border-color: var(--color-elevator);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.92), 0 0 0 2px rgba(124, 58, 237, 0.35), 0 8px 20px rgba(15, 23, 42, 0.18);
 }
 
 .map-zone.is-selected {
-  opacity: 1;
-  background-color: rgba(37, 99, 235, 0.24);
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+  border-width: 3px;
+  z-index: 3;
 }
 
-/* Пин выбранного объекта */
 .map-pin {
   position: absolute;
   width: 32px;
@@ -783,12 +1085,13 @@ body {
   transform: translate(-50%, -90%);
   pointer-events: none;
   z-index: 12;
-  filter: drop-shadow(0 6px 10px rgba(37, 99, 235, 0.35));
+  filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.28));
 }
 
-.map-pin[hidden] {
-  display: none;
-}
+.map-pin[data-type="room"] .map-pin-pulse { background: rgba(37, 99, 235, 0.42); }
+.map-pin[data-type="stairs"] .map-pin-pulse { background: rgba(22, 163, 74, 0.42); }
+.map-pin[data-type="wc"] .map-pin-pulse { background: rgba(13, 148, 136, 0.42); }
+.map-pin[data-type="elevator"] .map-pin-pulse { background: rgba(124, 58, 237, 0.42); }
 
 .map-pin-svg {
   position: relative;
@@ -810,26 +1113,17 @@ body {
 }
 
 @keyframes pinPulse {
-  0% {
-    transform: translate(-50%, -50%) scale(0.8);
-    opacity: 0.75;
-  }
-  70% {
-    transform: translate(-50%, -50%) scale(2.4);
-    opacity: 0;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(2.4);
-    opacity: 0;
-  }
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.75; }
+  70% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
 }
 
-/* Поповер выбранной аудитории прямо у точки на карте (Вариант A) */
+/* Поповер выбранной аудитории */
 .info-card {
   position: absolute;
   top: 0;
   left: 0;
-  width: 280px;
+  width: 288px;
   max-width: calc(100% - 24px);
   background-color: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(14px);
@@ -838,10 +1132,6 @@ body {
   box-shadow: var(--shadow-lg);
   padding: 14px 16px;
   z-index: 28;
-}
-
-.info-card[hidden] {
-  display: none;
 }
 
 .info-card.is-arrow-left::before,
@@ -901,6 +1191,17 @@ body {
   color: var(--accent-blue);
 }
 
+.info-schedule-chip {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
 .info-description {
   margin: 0 0 11px;
   font-size: 12.5px;
@@ -923,14 +1224,12 @@ body {
   padding: 7px 13px;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: background-color 0.14s ease;
 }
 
 .info-action-btn:hover {
   background-color: var(--accent-blue-hover);
 }
 
-/* Док масштабирования */
 .zoom-dock {
   position: absolute;
   right: 20px;
@@ -958,7 +1257,6 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.12s ease;
 }
 
 .zoom-dock-btn:hover {
@@ -995,7 +1293,6 @@ body {
   pointer-events: none;
 }
 
-/* Заглушка для остальных этажей и корпусов */
 .empty-state {
   flex: 1;
   display: flex;
@@ -1004,12 +1301,8 @@ body {
   padding: 24px;
 }
 
-.empty-state[hidden] {
-  display: none;
-}
-
 .empty-state-card {
-  max-width: 420px;
+  max-width: 430px;
   width: 100%;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -1037,6 +1330,12 @@ body {
   color: var(--text-secondary);
 }
 
+.empty-state-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .empty-state-btn {
   border: none;
   border-radius: var(--radius-sm);
@@ -1053,10 +1352,19 @@ body {
   background-color: var(--accent-blue-hover);
 }
 
+.empty-state-btn--ghost {
+  background-color: var(--bg-surface-muted);
+  color: var(--text-primary);
+}
+
+.empty-state-btn--ghost:hover {
+  background-color: var(--border-subtle);
+}
+
 /* --------------------------------------------------------------------------
    Адаптив для планшетов и смартфонов
    -------------------------------------------------------------------------- */
-@media (max-width: 1040px) {
+@media (max-width: 1080px) {
   .topbar {
     flex-wrap: wrap;
     padding: 10px 14px;
@@ -1075,7 +1383,7 @@ body {
 
   .search-wrapper {
     flex: 1;
-    min-width: 200px;
+    min-width: 190px;
   }
 
   .search-input-box {
@@ -1093,6 +1401,14 @@ body {
 @media (max-width: 640px) {
   .topbar-sep {
     display: none;
+  }
+
+  .timetable-view {
+    padding: 12px 10px 24px;
+  }
+
+  .timetable-title {
+    font-size: 18px;
   }
 
   .filters-bar {
