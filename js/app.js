@@ -544,7 +544,7 @@
       els.countAll.textContent = "0";
       const empty = document.createElement("li");
       empty.className = "catalog-empty";
-      empty.textContent = "Выберите 3 корпус, 3 или 5 этаж для просмотра объектов.";
+      empty.textContent = "Выберите 3 корпус, 3 этаж для просмотра объектов.";
       els.catalogList.appendChild(empty);
       return;
     }
@@ -910,7 +910,7 @@
       const building = getBuildingById(state.buildingId);
       const buildingName = building ? building.name : "";
       els.emptyStateSubtitle.textContent =
-        "Выбрано: " + buildingName + ", " + state.floor + " этаж. Сейчас доступны интерактивные схемы 3 корпуса: 3 и 5 этажи.";
+        "Выбрано: " + buildingName + ", " + state.floor + " этаж. Сейчас доступна интерактивная схема 3 корпуса, 3 этаж.";
     }
   }
 
