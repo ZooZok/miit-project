@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>РУТ (МИИТ) · Навигация по корпусу</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Единая верхняя панель навигации -->
+    <header class="topbar" aria-label="Навигация и поиск по кампусу">
+      <div class="topbar-left">
+        <a
+          class="brand-link"
+          href="https://miit.ru/"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Официальный сайт РУТ (МИИТ)"
+        >
+          <span class="brand-title">РУТ (МИИТ)</span>
+          <span class="brand-subtitle">Навигация по корпусу</span>
+        </a>
+
+        <div class="topbar-sep" aria-hidden="true"></div>
+
+        <div class="select-wrap">
+          <select id="building-select" class="control-select" aria-label="Выбор корпуса"></select>
+          <svg class="select-chevron" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div id="floor-pills" class="floor-pills" role="group" aria-label="Выбор этажа"></div>
+        <select id="floor-select" class="sr-only" aria-hidden="true" tabindex="-1"></select>
+      </div>
+
+      <div class="topbar-right">
+        <div class="search-wrapper">
+          <form id="search-form" class="search-form" autocomplete="off" role="search">
+            <div class="search-input-box">
+              <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="5.6" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M13.3 13.3L16.8 16.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <input
+                id="search-input"
+                type="text"
+                class="search-input"
+                placeholder="Аудитория, лифт, туалет..."
+                aria-label="Поиск аудитории или объекта"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="search-suggestions"
+              >
+              <button
+                id="search-clear-btn"
+                type="button"
+                class="search-clear-btn"
+                aria-label="Очистить поиск"
+                hidden
+              >
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+                  <path d="M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+            <button type="submit" class="search-submit-btn">Найти</button>
+          </form>
+
+          <ul
+            id="search-suggestions"
+            class="search-suggestions"
+            role="listbox"
+            aria-label="Подсказки поиска"
+            hidden
+          ></ul>
+        </div>
+
+        <button
+          id="catalog-toggle-btn"
+          type="button"
+          class="catalog-toggle-btn"
+          aria-expanded="false"
+          aria-controls="catalog-drawer"
+        >
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M3.5 5.5H16.5M3.5 10H16.5M3.5 14.5H16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Список</span>
+          <span id="location-count-badge" class="count-badge">31</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Основное рабочее пространство карты (100% под шапкой) -->
+    <main class="map-workspace">
+      <!-- Фильтры категорий поверх полотна слева сверху -->
+      <div class="filters-bar" role="group" aria-label="Фильтр объектов этажа">
+        <button type="button" class="cat-chip is-active" data-catalog-filter="all" aria-pressed="true">
+          Все <span id="count-all" class="cat-count"></span>
+        </button>
+        <button type="button" class="cat-chip" data-catalog-filter="room" aria-pressed="false">
+          <span class="legend-dot legend-dot--room"></span>Аудитории
+        </button>
+        <button type="button" class="cat-chip" data-catalog-filter="stairs" aria-pressed="false">
+          <span class="legend-dot legend-dot--stairs"></span>Лестницы
+        </button>
+        <button type="button" class="cat-chip" data-catalog-filter="wc" aria-pressed="false">
+          <span class="legend-dot legend-dot--wc"></span>Туалеты
+        </button>
+        <button type="button" class="cat-chip" data-catalog-filter="elevator" aria-pressed="false">
+          <span class="legend-dot legend-dot--elevator"></span>Лифты
+        </button>
+      </div>
+
+      <!-- Выпадающая шторка полного списка объектов -->
+      <aside id="catalog-drawer" class="catalog-drawer" hidden aria-label="Список объектов этажа">
+        <div class="catalog-drawer-header">
+          <div>
+            <div id="catalog-drawer-title" class="catalog-drawer-title">Корпус 3 · 5 этаж</div>
+            <div id="catalog-drawer-sub" class="catalog-drawer-sub">Объекты на этаже</div>
+          </div>
+          <button id="catalog-close-btn" type="button" class="icon-close-btn" aria-label="Закрыть список">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="catalog-scroll">
+          <ul id="catalog-list" class="catalog-list"></ul>
+        </div>
+      </aside>
+
+      <!-- Область интерактивной карты -->
+      <div id="map-viewport" class="map-viewport" tabindex="0" aria-label="Интерактивный план этажа">
+        <div id="map-transform-layer" class="map-transform-layer">
+          <div id="map-stage" class="map-stage">
+            <div id="map-svg-host" class="map-svg-host" aria-label="План этажа РУТ (МИИТ)"></div>
+            <div id="map-overlay" class="map-overlay" aria-label="Интерактивные объекты на этаже"></div>
+            <div id="map-pin" class="map-pin" hidden aria-hidden="true">
+              <span class="map-pin-pulse"></span>
+              <svg class="map-pin-svg" viewBox="0 0 32 40" width="32" height="40" fill="none">
+                <path d="M16 1C8.268 1 2 7.268 2 15C2 25.5 16 38.5 16 38.5C16 38.5 30 25.5 30 15C30 7.268 23.732 1 16 1Z" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"/>
+                <circle cx="16" cy="15" r="5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Всплывающий поповер у выбранной аудитории (Вариант A) -->
+        <aside id="info-card" class="info-card" hidden aria-live="polite" aria-label="Информация об объекте">
+          <div class="info-card-header">
+            <span id="info-type-badge" class="info-type-badge">Аудитория</span>
+            <button id="info-close-btn" type="button" class="icon-close-btn" aria-label="Закрыть карточку">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <h2 id="info-title" class="info-title"></h2>
+          <p id="info-wing" class="info-wing"></p>
+          <p id="info-description" class="info-description"></p>
+          <div class="info-card-actions">
+            <button id="info-focus-btn" type="button" class="info-action-btn">Приблизить</button>
+          </div>
+        </aside>
+
+        <!-- Док масштабирования внизу справа -->
+        <div class="zoom-dock" role="group" aria-label="Масштаб карты">
+          <button id="zoom-out-btn" type="button" class="zoom-dock-btn" title="Отдалить (−)" aria-label="Отдалить">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+              <path d="M4.5 10H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <span id="zoom-percent-badge" class="zoom-percent-badge" aria-live="polite">100%</span>
+          <button id="zoom-in-btn" type="button" class="zoom-dock-btn" title="Приблизить (+)" aria-label="Приблизить">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+              <path d="M10 4.5V15.5M4.5 10H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="zoom-dock-sep" aria-hidden="true"></div>
+          <button id="reset-view-btn" type="button" class="zoom-dock-btn" title="Сбросить вид" aria-label="Сбросить вид">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M10 2.5V5.5M10 14.5V17.5M2.5 10H5.5M14.5 10H17.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="map-hint" aria-hidden="true">
+          Перетаскивайте карту · Колесо мыши — масштаб до 600%
+        </div>
+      </div>
+
+      <!-- Заглушка для корпусов/этажей в разработке -->
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-state-card">
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="48" height="48" fill="none">
+              <rect x="6" y="10" width="36" height="28" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+              <path d="M15 20H33M15 26H27" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="34" cy="30" r="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+              <path d="M34 28V30.2L35.4 31.2" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2 class="empty-state-title">План для этого корпуса и этажа скоро будет добавлен</h2>
+          <p id="empty-state-subtitle" class="empty-state-subtitle"></p>
+          <button id="go-default-btn" type="button" class="empty-state-btn">
+            Перейти к 3 корпусу, 5 этажу
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/plan-svg.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

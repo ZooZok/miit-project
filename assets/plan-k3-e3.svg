@@ -1,0 +1,341 @@
+<svg id="campus-svg-plan" viewBox="0 0 779 585" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+  <rect x="0" y="0" width="779" height="585" fill="#FFFFFF"/>
+
+  <!-- Светлая заливка коридоров -->
+  <g id="corridors" fill="#F8FAFC" stroke="none">
+    <rect x="139" y="213" width="24" height="243"/>
+    <rect x="139" y="424" width="549" height="32"/>
+    <rect x="664" y="211" width="24" height="285"/>
+    <rect x="664" y="14"  width="93" height="197"/>
+  </g>
+
+  <!-- Наружный контур крыла снизу слева до левого лифта -->
+  <g id="outer-wing-contour" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="square">
+    <polyline points="52,516 52,456 183,456"/>
+  </g>
+
+  <!-- АУДИТОРИИ И СЛУЖЕБНЫЕ ПОМЕЩЕНИЯ -->
+  <g id="rooms-layer" stroke="#334155" stroke-width="1.8" stroke-linejoin="miter">
+    <!-- Левое крыло -->
+    <rect x="41"  y="119" width="144" height="94"  fill="#DBEAFE"/> <!-- 3303 -->
+    <rect x="74"  y="248" width="65"  height="108" fill="#DBEAFE"/> <!-- 3302 -->
+    <rect x="74"  y="356" width="65"  height="100" fill="#DBEAFE"/> <!-- 3301 -->
+
+    <!-- Нижний коридор -->
+    <rect x="352" y="441" width="99"  height="71" fill="#DBEAFE"/> <!-- 3304 -->
+    <rect x="451" y="441" width="23"  height="71" fill="#DBEAFE"/> <!-- 3305 -->
+    <rect x="474" y="441" width="27"  height="71" fill="#DBEAFE"/> <!-- 3306 -->
+    <rect x="501" y="441" width="29"  height="71" fill="#DBEAFE"/> <!-- 3307 -->
+    <rect x="530" y="441" width="78"  height="71" fill="#DBEAFE"/> <!-- 3308 -->
+    <rect x="608" y="441" width="33"  height="71" fill="#DBEAFE"/> <!-- 3309 -->
+    <rect x="641" y="496" width="116" height="61" fill="#DBEAFE"/> <!-- 3310 -->
+
+    <!-- Правое крыло -->
+    <rect x="688" y="417" width="69" height="79" fill="#DBEAFE"/> <!-- 3311 -->
+    <rect x="688" y="358" width="69" height="59" fill="#DBEAFE"/> <!-- 3312 -->
+    <rect x="688" y="328" width="69" height="30" fill="#DBEAFE"/> <!-- 3313 + лифт -->
+    <rect x="688" y="270" width="69" height="58" fill="#DBEAFE"/> <!-- 3315 -->
+    <rect x="688" y="242" width="69" height="28" fill="#DBEAFE"/> <!-- 3314 -->
+
+    <!-- Блок 3316 справа от верхнего лифта -->
+    <rect x="708" y="211" width="49" height="31" fill="#FEF3C7"/>
+    <line x1="732" y1="211" x2="732" y2="242" stroke="#334155" stroke-width="1.6"/>
+
+    <!-- Верхний правый зал (белый на схеме) + 2 служебные слева от него -->
+    <rect x="664" y="14" width="93" height="197" fill="#FFFFFF"/>
+    <rect x="603" y="14" width="61" height="28"  fill="#FEF3C7"/>
+    <rect x="603" y="42" width="61" height="29"  fill="#FEF3C7"/>
+  </g>
+
+  <!-- Пристройка слева от 3303 (верхняя + нижняя лестницы и подсобки) -->
+  <g id="annex-3303" stroke="#334155" stroke-width="1.6" stroke-linejoin="miter">
+    <rect x="6" y="119" width="35" height="25" fill="#F0FDF4"/>
+    <rect x="10" y="119" width="22" height="25" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+    <line x1="10" y1="124.0" x2="32" y2="124.0" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="10" y1="129.0" x2="32" y2="129.0" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="10" y1="134.0" x2="32" y2="134.0" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="10" y1="139.0" x2="32" y2="139.0" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="21.0" y1="141" x2="21.0" y2="123" stroke="#15803D" stroke-width="1"/>
+    <polyline points="18.8,126.0 21.0,122.0 23.2,126.0" fill="none" stroke="#15803D" stroke-width="1" stroke-linecap="square"/>
+    <rect x="6" y="144" width="35" height="18" fill="#FEF3C7"/>
+    <rect x="6" y="162" width="18" height="29" fill="#FEF3C7"/>
+    <rect x="24" y="162" width="17" height="51" fill="#F8FAFC"/>
+    <rect x="6" y="191" width="22" height="22" fill="#F0FDF4"/>
+    <rect x="9" y="191" width="18" height="22" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+    <line x1="9" y1="195.4" x2="27" y2="195.4" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="9" y1="199.8" x2="27" y2="199.8" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="9" y1="204.2" x2="27" y2="204.2" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="9" y1="208.6" x2="27" y2="208.6" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="18.0" y1="194" x2="18.0" y2="209" stroke="#15803D" stroke-width="1"/>
+    <polyline points="15.8,206.0 18.0,210.0 20.2,206.0" fill="none" stroke="#15803D" stroke-width="1" stroke-linecap="square"/>
+    <rect x="39" y="146" width="4" height="12" fill="#DBEAFE" stroke="none"/>
+  </g>
+
+  <!-- ЛЕСТНИЦЫ (остальные 4 из 6, строгий стиль) -->
+  <g id="stairs-layer">
+    <!-- Лестница под 3303 -->
+    <rect x="74" y="213" width="46" height="35" fill="#F0FDF4" stroke="#334155" stroke-width="1.6"/>
+    <rect x="84" y="213" width="26" height="35" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+    <line x1="84" y1="218.0" x2="110" y2="218.0" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="84" y1="223.0" x2="110" y2="223.0" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="84" y1="228.0" x2="110" y2="228.0" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="84" y1="233.0" x2="110" y2="233.0" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="84" y1="238.0" x2="110" y2="238.0" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="84" y1="243.0" x2="110" y2="243.0" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="97.0" y1="245" x2="97.0" y2="217" stroke="#15803D" stroke-width="1"/>
+    <polyline points="94.8,220.0 97.0,216.0 99.2,220.0" fill="none" stroke="#15803D" stroke-width="1" stroke-linecap="square"/>
+
+    <!-- Центральная лестница внизу -->
+    <rect x="281" y="441" width="71" height="71" fill="#F0FDF4" stroke="#334155" stroke-width="1.8"/>
+    <rect x="288" y="446" width="56" height="12" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+    <line x1="296.0" y1="446" x2="296.0" y2="458" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="304.0" y1="446" x2="304.0" y2="458" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="312.0" y1="446" x2="312.0" y2="458" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="320.0" y1="446" x2="320.0" y2="458" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="328.0" y1="446" x2="328.0" y2="458" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="336.0" y1="446" x2="336.0" y2="458" stroke="#16A34A" stroke-width="0.7"/>
+    <rect x="288" y="461" width="56" height="31" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+    <line x1="296.0" y1="461" x2="296.0" y2="492" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="304.0" y1="461" x2="304.0" y2="492" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="312.0" y1="461" x2="312.0" y2="492" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="320.0" y1="461" x2="320.0" y2="492" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="328.0" y1="461" x2="328.0" y2="492" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="336.0" y1="461" x2="336.0" y2="492" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="291" y1="476.5" x2="340" y2="476.5" stroke="#15803D" stroke-width="1"/>
+    <polyline points="337.0,474.3 341.0,476.5 337.0,478.7" fill="none" stroke="#15803D" stroke-width="1" stroke-linecap="square"/>
+    <rect x="288" y="495" width="56" height="12" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+    <line x1="296.0" y1="495" x2="296.0" y2="507" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="304.0" y1="495" x2="304.0" y2="507" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="312.0" y1="495" x2="312.0" y2="507" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="320.0" y1="495" x2="320.0" y2="507" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="328.0" y1="495" x2="328.0" y2="507" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="336.0" y1="495" x2="336.0" y2="507" stroke="#16A34A" stroke-width="0.7"/>
+
+    <!-- Большая правая лестница напротив 3314/3315 -->
+    <rect x="601" y="236" width="63" height="96" fill="#F0FDF4" stroke="#334155" stroke-width="1.8"/>
+    <rect x="609" y="242" width="48" height="16" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+    <line x1="615.9" y1="242" x2="615.9" y2="258" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="622.7" y1="242" x2="622.7" y2="258" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="629.6" y1="242" x2="629.6" y2="258" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="636.4" y1="242" x2="636.4" y2="258" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="643.3" y1="242" x2="643.3" y2="258" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="650.1" y1="242" x2="650.1" y2="258" stroke="#16A34A" stroke-width="0.7"/>
+    <rect x="609" y="262" width="48" height="18" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+    <line x1="615.9" y1="262" x2="615.9" y2="280" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="622.7" y1="262" x2="622.7" y2="280" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="629.6" y1="262" x2="629.6" y2="280" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="636.4" y1="262" x2="636.4" y2="280" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="643.3" y1="262" x2="643.3" y2="280" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="650.1" y1="262" x2="650.1" y2="280" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="612" y1="271.0" x2="653" y2="271.0" stroke="#15803D" stroke-width="1"/>
+    <polyline points="650.0,268.8 654.0,271.0 650.0,273.2" fill="none" stroke="#15803D" stroke-width="1" stroke-linecap="square"/>
+    <rect x="609" y="284" width="48" height="18" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+    <line x1="615.9" y1="284" x2="615.9" y2="302" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="622.7" y1="284" x2="622.7" y2="302" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="629.6" y1="284" x2="629.6" y2="302" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="636.4" y1="284" x2="636.4" y2="302" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="643.3" y1="284" x2="643.3" y2="302" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="650.1" y1="284" x2="650.1" y2="302" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="612" y1="293.0" x2="653" y2="293.0" stroke="#15803D" stroke-width="1"/>
+    <polyline points="650.0,290.8 654.0,293.0 650.0,295.2" fill="none" stroke="#15803D" stroke-width="1" stroke-linecap="square"/>
+    <rect x="609" y="306" width="48" height="18" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+    <line x1="615.9" y1="306" x2="615.9" y2="324" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="622.7" y1="306" x2="622.7" y2="324" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="629.6" y1="306" x2="629.6" y2="324" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="636.4" y1="306" x2="636.4" y2="324" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="643.3" y1="306" x2="643.3" y2="324" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="650.1" y1="306" x2="650.1" y2="324" stroke="#16A34A" stroke-width="0.7"/>
+
+    <!-- Верхняя лестница под двумя комнатами -->
+    <rect x="603" y="71" width="42" height="29" fill="#F0FDF4" stroke="#334155" stroke-width="1.6"/>
+    <rect x="612" y="71" width="24" height="29" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+    <line x1="612" y1="75.8" x2="636" y2="75.8" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="612" y1="80.7" x2="636" y2="80.7" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="612" y1="85.5" x2="636" y2="85.5" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="612" y1="90.3" x2="636" y2="90.3" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="612" y1="95.2" x2="636" y2="95.2" stroke="#16A34A" stroke-width="0.7"/>
+    <line x1="624.0" y1="97" x2="624.0" y2="75" stroke="#15803D" stroke-width="1"/>
+    <polyline points="621.8,78.0 624.0,74.0 626.2,78.0" fill="none" stroke="#15803D" stroke-width="1" stroke-linecap="square"/>
+  </g>
+
+  <!-- ЛИФТЫ (3 лифта строго внутри стен) -->
+  <g id="elevators-layer">
+    <!-- Левый лифт -->
+    <rect x="183" y="441" width="31" height="16" fill="#EDE9FE" stroke="#334155" stroke-width="1.8"/>
+    <line x1="186" y1="443" x2="211" y2="455" stroke="#6D28D9" stroke-width="1"/>
+    <line x1="211" y1="443" x2="186" y2="455" stroke="#6D28D9" stroke-width="1"/>
+    <rect x="194" y="445" width="9" height="8" fill="#EDE9FE" stroke="#5B21B6" stroke-width="0.9"/>
+
+    <!-- Правый нижний лифт (у 3313) -->
+    <rect x="688" y="328" width="18" height="22" fill="#EDE9FE" stroke="#334155" stroke-width="1.6"/>
+    <line x1="690" y1="330" x2="704" y2="348" stroke="#6D28D9" stroke-width="0.9"/>
+    <line x1="704" y1="330" x2="690" y2="348" stroke="#6D28D9" stroke-width="0.9"/>
+    <rect x="693" y="335" width="8" height="8" fill="#EDE9FE" stroke="#5B21B6" stroke-width="0.8"/>
+
+    <!-- Правый верхний лифт (над 3314, под 3316) -->
+    <rect x="688" y="211" width="20" height="31" fill="#EDE9FE" stroke="#334155" stroke-width="1.6"/>
+    <line x1="690" y1="213" x2="706" y2="240" stroke="#6D28D9" stroke-width="0.9"/>
+    <line x1="706" y1="213" x2="690" y2="240" stroke="#6D28D9" stroke-width="0.9"/>
+    <rect x="694" y="222" width="8" height="9" fill="#EDE9FE" stroke="#5B21B6" stroke-width="0.8"/>
+  </g>
+
+  <!-- ТУАЛЕТЫ М / Ж -->
+  <g id="wc-layer">
+    <rect x="214" y="441" width="67" height="71" fill="#EFF6FF" stroke="#334155" stroke-width="1.8"/>
+    <line x1="247.5" y1="441" x2="247.5" y2="512" stroke="#64748B" stroke-width="1.2"/>
+    <g fill="#0F172A" transform="translate(231,458) scale(0.68)">
+      <circle cx="0" cy="0" r="6.5"/>
+      <path d="M0 8.5 C-7 8.5 -9.5 13 -12.5 25 L-8.5 26 L-5.5 16 L-10.5 41 L-4 41 L-4 59 L-0.7 59 L-0.7 41 L0.7 41 L0.7 59 L4 59 L4 41 L10.5 41 L5.5 16 L8.5 26 L12.5 25 C9.5 13 7 8.5 0 8.5 Z"/>
+    </g>
+    <g fill="#0F172A" transform="translate(264,458) scale(0.68)">
+      <circle cx="0" cy="0" r="6.5"/>
+      <path d="M-8.5 9 C-11 9 -13 11 -13 13.8 L-13 33 L-9.3 33 L-9.3 16 L-7.5 16 L-7.5 59 L-2 59 L-2 35 L2 35 L2 59 L7.5 59 L7.5 16 L9.3 16 L9.3 33 L13 33 L13 13.8 C13 11 11 9 8.5 9 Z"/>
+    </g>
+  </g>
+
+  <!-- ВНЕШНИЕ СТЕНЫ КОРИДОРОВ, ОКНА И ДВЕРИ -->
+  <g id="walls-and-windows">
+    <line x1="163" y1="213" x2="163" y2="424" stroke="#334155" stroke-width="1.8"/>
+    <line x1="163" y1="424" x2="664" y2="424" stroke="#334155" stroke-width="1.8"/>
+    <line x1="664" y1="100" x2="664" y2="424" stroke="#334155" stroke-width="1.8"/>
+    <line x1="139" y1="441" x2="214" y2="441" stroke="#334155" stroke-width="1.8"/>
+    <line x1="641" y1="496" x2="664" y2="496" stroke="#334155" stroke-width="1.8"/>
+    <line x1="603" y1="100" x2="664" y2="100" stroke="#334155" stroke-width="1.8"/>
+
+    <rect x="53.0" y="117.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="73.0" y="117.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="93.0" y="117.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="113.0" y="117.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="133.0" y="117.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="153.0" y="117.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="72.5" y="260.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="72.5" y="280.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="72.5" y="300.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="72.5" y="320.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="72.5" y="340.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="72.5" y="360.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="72.5" y="380.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="72.5" y="400.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="72.5" y="420.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="174.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="194.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="214.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="234.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="254.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="274.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="294.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="314.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="334.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="354.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="374.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="394.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="414.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="434.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="454.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="474.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="494.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="514.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="534.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="554.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="574.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="594.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="614.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="634.0" y="422.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="364.0" y="510.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="384.0" y="510.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="404.0" y="510.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="424.0" y="510.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="444.0" y="510.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="464.0" y="510.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="484.0" y="510.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="504.0" y="510.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="524.0" y="510.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="544.0" y="510.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="564.0" y="510.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="584.0" y="510.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="604.0" y="510.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="654.0" y="555.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="674.0" y="555.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="694.0" y="555.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="714.0" y="555.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="734.0" y="555.5" width="9" height="3" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="222.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="242.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="262.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="282.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="302.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="322.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="342.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="362.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="382.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="402.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="422.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="442.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="462.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="26.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="46.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="66.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="86.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="106.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="126.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="146.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="166.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="755.5" y="186.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="161.5" y="226.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="161.5" y="248.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="161.5" y="270.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="161.5" y="292.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="161.5" y="314.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="161.5" y="336.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="161.5" y="358.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="161.5" y="380.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="161.5" y="402.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="662.5" y="113.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="662.5" y="135.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="662.5" y="157.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="662.5" y="179.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+    <rect x="662.5" y="201.0" width="3" height="9" fill="#FFFFFF" stroke="#475569" stroke-width="0.7"/>
+
+    <!-- Двери -->
+    <g fill="#FFFFFF" stroke="none">
+      <rect x="144" y="211" width="12" height="4"/>
+      <rect x="137" y="295" width="4" height="12"/>
+      <rect x="137" y="396" width="4" height="12"/>
+      <rect x="394" y="439" width="12" height="4"/>
+      <rect x="460" y="439" width="8"  height="4"/>
+      <rect x="484" y="439" width="8"  height="4"/>
+      <rect x="512" y="439" width="8"  height="4"/>
+      <rect x="562" y="439" width="12" height="4"/>
+      <rect x="620" y="439" width="8"  height="4"/>
+      <rect x="652" y="494" width="12" height="4"/>
+      <rect x="686" y="450" width="4" height="12"/>
+      <rect x="686" y="380" width="4" height="12"/>
+      <rect x="686" y="346" width="4" height="10"/>
+      <rect x="686" y="285" width="4" height="12"/>
+      <rect x="686" y="250" width="4" height="10"/>
+      <rect x="662" y="78"  width="4" height="14"/>
+    </g>
+  </g>
+
+  <!-- ПОДПИСИ АУДИТОРИЙ -->
+  <g id="room-labels" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-weight="700" fill="#0F172A" text-anchor="middle" dominant-baseline="central">
+    <text x="113" y="166" font-size="24">3303</text>
+    <text x="106" y="302" font-size="18">3302</text>
+    <text x="106" y="406" font-size="18">3301</text>
+
+    <text x="402" y="476" font-size="20">3304</text>
+    <text x="462.5" y="476" font-size="13" transform="rotate(90 462.5 476)">3305</text>
+    <text x="487.5" y="476" font-size="13" transform="rotate(90 487.5 476)">3306</text>
+    <text x="515.5" y="476" font-size="13" transform="rotate(90 515.5 476)">3307</text>
+    <text x="569" y="476" font-size="20">3308</text>
+    <text x="624.5" y="476" font-size="14" transform="rotate(90 624.5 476)">3309</text>
+    <text x="699" y="526" font-size="19">3310</text>
+
+    <text x="722" y="456" font-size="18">3311</text>
+    <text x="722" y="388" font-size="17">3312</text>
+    <text x="731" y="343" font-size="13">3313</text>
+    <text x="725" y="300" font-size="14">3315</text>
+    <text x="722" y="256" font-size="16">3314</text>
+    <text x="687" y="200" font-size="14">3316</text>
+  </g>
+</svg>
